@@ -1,0 +1,5 @@
+# Database Connection Configuration Example
+# Smart Stationery Inventory Management System
+db.url=jdbc:mysql://localhost:3306/inventory_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+db.username=root
+db.password=your_mysql_password

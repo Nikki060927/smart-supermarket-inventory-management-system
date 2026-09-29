@@ -1,0 +1,43 @@
+# Operating System Files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Java Build & Class Files
+bin/
+out/
+backend/bin/
+backend/out/
+*.class
+*.jar
+!backend/lib/mysql-connector-j.jar
+!lib/mysql-connector-j.jar
+
+# Frontend Dependencies & Build Output
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+.vercel/
+frontend/.vercel/
+
+# IDE & Editor Configurations
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# Temporary Files & Archives
+~$*
+*.tmp
+*.zip
+
+# Environment & Private Configuration
+.env
+.env.local
+frontend/.env.local
+frontend/.env.production.local
+*.secret

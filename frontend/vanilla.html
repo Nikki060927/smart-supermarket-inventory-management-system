@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Stationery Inventory Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Application Navigation -->
+  <header class="app-header">
+    <div class="header-brand">
+      <span class="brand-icon">📚</span>
+      <div>
+        <h1 class="brand-title">Smart Stationery Inventory</h1>
+        <p class="brand-subtitle">Academic Full-Stack Project | Java SE + JDBC + MySQL</p>
+      </div>
+    </div>
+    <div class="header-status">
+      <span class="server-badge" id="serverStatusBadge">🟢 Backend Live (:8080)</span>
+      <span class="student-tag">Nikhila V (44731059) &amp; Zaid Basha (44731049)</span>
+    </div>
+  </header>
+
+  <!-- Main Navigation Tabs -->
+  <nav class="app-nav">
+    <div class="nav-container">
+      <button class="nav-btn active" data-tab="dashboard">📊 Dashboard</button>
+      <button class="nav-btn" data-tab="products">📦 Products</button>
+      <button class="nav-btn" data-tab="categories">📁 Categories</button>
+      <button class="nav-btn" data-tab="suppliers">🚚 Suppliers</button>
+      <button class="nav-btn" data-tab="stock">🔄 Stock Operations</button>
+      <button class="nav-btn" data-tab="sales">🛒 POS Billing</button>
+      <button class="nav-btn" data-tab="reports">📈 Reports &amp; CSV</button>
+    </div>
+  </nav>
+
+  <!-- Main Content Container -->
+  <main class="app-main">
+
+    <!-- 1. DASHBOARD VIEW -->
+    <section id="tab-dashboard" class="tab-view active">
+      <div class="view-header">
+        <div>
+          <h2>Executive Store Dashboard</h2>
+          <p class="section-desc">Real-time stock indicators, low-stock warnings, and valuation summary.</p>
+        </div>
+        <button class="btn btn-secondary" onclick="loadDashboard()">🔄 Refresh KPIs</button>
+      </div>
+
+      <!-- KPI Metrics Grid -->
+      <div class="kpi-grid">
+        <div class="kpi-card card-blue">
+          <div class="kpi-icon">🏷️</div>
+          <div class="kpi-data">
+            <span class="kpi-label">Total Products</span>
+            <span class="kpi-value" id="kpiTotalProducts">--</span>
+          </div>
+        </div>
+        <div class="kpi-card card-green">
+          <div class="kpi-icon">📦</div>
+          <div class="kpi-data">
+            <span class="kpi-label">Total Stock Units</span>
+            <span class="kpi-value" id="kpiTotalStock">--</span>
+          </div>
+        </div>
+        <div class="kpi-card card-amber">
+          <div class="kpi-icon">⚠️</div>
+          <div class="kpi-data">
+            <span class="kpi-label">Low Stock Alerts</span>
+            <span class="kpi-value" id="kpiLowStock">--</span>
+          </div>
+        </div>
+        <div class="kpi-card card-purple">
+          <div class="kpi-icon">💰</div>
+          <div class="kpi-data">
+            <span class="kpi-label">Inventory Valuation</span>
+            <span class="kpi-value" id="kpiValuation">₹0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Low Stock Warning Table -->
+      <div class="content-box">
+        <div class="box-header">
+          <div class="box-title-group">
+            <span class="box-badge badge-amber">Action Required</span>
+            <h3>Urgent Low-Stock &amp; Reorder Table</h3>
+          </div>
+          <span class="subtext">Formula: Suggested Reorder = (Reorder Point × 2) - Current Qty</span>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Current Stock</th>
+                <th>Reorder Point</th>
+                <th>Suggested Order</th>
+                <th>Shelf Bin</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="lowStockTableBody">
+              <tr><td colspan="8" class="text-center">Loading low stock data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PRODUCTS VIEW -->
+    <section id="tab-products" class="tab-view">
+      <div class="view-header">
+        <div>
+          <h2>Stationery Product Catalog</h2>
+          <p class="section-desc">Manage pens, notebooks, markers, adhesives, and desk accessories.</p>
+        </div>
+        <button class="btn btn-primary" onclick="openProductModal()">+ Add New Product</button>
+      </div>
+
+      <!-- Filters & Search Toolbar -->
+      <div class="filter-toolbar">
+        <div class="search-box">
+          <input type="text" id="productSearchInput" placeholder="🔍 Search by name or SKU..." oninput="debounceFilterProducts()">
+        </div>
+        <div class="filter-group">
+          <select id="productCategoryFilter" onchange="loadProducts()">
+            <option value="">All Categories</option>
+          </select>
+          <select id="productStatusFilter" onchange="loadProducts()">
+            <option value="ALL">All Statuses</option>
+            <option value="IN STOCK">In Stock</option>
+            <option value="LOW STOCK">Low Stock</option>
+            <option value="OUT OF STOCK">Out of Stock</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Products Data Table -->
+      <div class="content-box">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>SKU</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Supplier</th>
+                <th>Unit Price</th>
+                <th>Quantity</th>
+                <th>Reorder Point</th>
+                <th>Status</th>
+                <th>Bin</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody">
+              <tr><td colspan="10" class="text-center">Loading products...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CATEGORIES VIEW -->
+    <section id="tab-categories" class="tab-view">
+      <div class="view-header">
+        <div>
+          <h2>Product Categories</h2>
+          <p class="section-desc">Organize stationery into Pens, Notebooks, Markers, Office Supplies.</p>
+        </div>
+        <button class="btn btn-primary" onclick="openCategoryModal()">+ Add Category</button>
+      </div>
+
+      <div class="content-box">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Category Name</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="categoriesTableBody">
+              <tr><td colspan="3" class="text-center">Loading categories...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SUPPLIERS VIEW -->
+    <section id="tab-suppliers" class="tab-view">
+      <div class="view-header">
+        <div>
+          <h2>Supplier Directory</h2>
+          <p class="section-desc">Maintain vendors, wholesale distributors, and manufacturer contacts.</p>
+        </div>
+        <button class="btn btn-primary" onclick="openSupplierModal()">+ Add Supplier</button>
+      </div>
+
+      <div class="content-box">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Supplier Name</th>
+                <th>Contact Person</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="suppliersTableBody">
+              <tr><td colspan="7" class="text-center">Loading suppliers...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. STOCK OPERATIONS VIEW -->
+    <section id="tab-stock" class="tab-view">
+      <div class="view-header">
+        <div>
+          <h2>Stock Movement &amp; Audit Ledger</h2>
+          <p class="section-desc">Receive supplier shipments, record outward dispatch, or write off damaged items.</p>
+        </div>
+        <button class="btn btn-primary" onclick="openStockModal()">+ Record Stock Adjustment</button>
+      </div>
+
+      <div class="content-box">
+        <div class="box-header">
+          <h3>Recent Inventory Audit Ledger</h3>
+          <span class="subtext">Immutable log of INWARD, OUTWARD, and DAMAGED events</span>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Transaction ID</th>
+                <th>Product Name</th>
+                <th>Type</th>
+                <th>Quantity</th>
+                <th>Remarks / Reason</th>
+                <th>Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="stockTableBody">
+              <tr><td colspan="6" class="text-center">Loading stock ledger...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SALES (POS) VIEW -->
+    <section id="tab-sales" class="tab-view">
+      <div class="view-header">
+        <div>
+          <h2>Point of Sale (POS) Billing</h2>
+          <p class="section-desc">Direct customer billing register with atomic inventory decrement.</p>
+        </div>
+      </div>
+
+      <div class="pos-layout">
+        <!-- New Sale Form Card -->
+        <div class="content-box pos-form-box">
+          <h3>🛒 Quick POS Billing Form</h3>
+          <form id="posSaleForm" onsubmit="handlePosSale(event)">
+            <div class="form-group">
+              <label for="posProductSelect">Select Stationery Item *</label>
+              <select id="posProductSelect" required onchange="updatePosSubtotal()">
+                <option value="">-- Choose Item --</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Unit Price</label>
+                <input type="text" id="posUnitPrice" readonly value="₹0.00" class="input-readonly">
+              </div>
+              <div class="form-group">
+                <label>Available Stock</label>
+                <input type="text" id="posAvailableStock" readonly value="0" class="input-readonly">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="posQuantity">Quantity to Sell *</label>
+              <input type="number" id="posQuantity" min="1" value="1" required oninput="updatePosSubtotal()">
+            </div>
+            <div class="pos-total-card">
+              <span>Total Bill Amount:</span>
+              <strong id="posBillAmount">₹0.00</strong>
+            </div>
+            <button type="submit" class="btn btn-success btn-block" id="btnCompleteSale">✅ Complete Sale &amp; Update Inventory</button>
+          </form>
+        </div>
+
+        <!-- Sales History Card -->
+        <div class="content-box pos-history-box">
+          <h3>🧾 Sales Receipt Register</h3>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Sale ID</th>
+                  <th>Product</th>
+                  <th>Quantity</th>
+                  <th>Total Amount</th>
+                  <th>Date &amp; Time</th>
+                </tr>
+              </thead>
+              <tbody id="salesTableBody">
+                <tr><td colspan="5" class="text-center">Loading sales history...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. REPORTS VIEW -->
+    <section id="tab-reports" class="tab-view">
+      <div class="view-header">
+        <div>
+          <h2>Reports &amp; 1-Click CSV Export</h2>
+          <p class="section-desc">Download authentic spreadsheets for academic evaluation and audit.</p>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-secondary" onclick="exportCategoryValuationCsv()">📥 Export Valuation CSV</button>
+          <button class="btn btn-secondary" onclick="exportLowStockCsv()">📥 Export Low-Stock CSV</button>
+        </div>
+      </div>
+
+      <div class="content-box">
+        <div class="box-header">
+          <h3>Category Financial Valuation Breakdown</h3>
+          <span class="subtext">Calculation: Sum of (Quantity × Unit Price) per category</span>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Total Items</th>
+                <th>Total Stock Units</th>
+                <th>Total Asset Valuation</th>
+              </tr>
+            </thead>
+            <tbody id="valuationTableBody">
+              <tr><td colspan="4" class="text-center">Loading valuation report...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODALS -->
+
+  <!-- Product Modal -->
+  <div id="productModal" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="productModalTitle">Add Stationery Product</h3>
+        <button class="btn-close" onclick="closeModal('productModal')">&times;</button>
+      </div>
+      <form id="productForm" onsubmit="saveProduct(event)">
+        <input type="hidden" id="prodFormId">
+        <div class="form-group">
+          <label for="prodFormName">Product Name *</label>
+          <input type="text" id="prodFormName" required placeholder="e.g., A4 Ruled Notebook (160 pgs)">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prodFormSku">SKU (Unique Code) *</label>
+            <input type="text" id="prodFormSku" required placeholder="e.g., NOTE001">
+          </div>
+          <div class="form-group">
+            <label for="prodFormBarcode">Barcode</label>
+            <input type="text" id="prodFormBarcode" placeholder="e.g., 890100000002">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prodFormCategory">Category *</label>
+            <select id="prodFormCategory" required></select>
+          </div>
+          <div class="form-group">
+            <label for="prodFormSupplier">Supplier *</label>
+            <select id="prodFormSupplier" required></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prodFormPrice">Unit Price (₹) *</label>
+            <input type="number" id="prodFormPrice" step="0.01" min="0.01" required placeholder="e.g., 60.00">
+          </div>
+          <div class="form-group">
+            <label for="prodFormQuantity">Initial Quantity *</label>
+            <input type="number" id="prodFormQuantity" min="0" required placeholder="e.g., 25">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prodFormReorder">Reorder Threshold *</label>
+            <input type="number" id="prodFormReorder" min="1" value="10" required>
+          </div>
+          <div class="form-group">
+            <label for="prodFormBin">Shelf Bin Location</label>
+            <input type="text" id="prodFormBin" placeholder="e.g., A02, B01">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('productModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Category Modal -->
+  <div id="categoryModal" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="categoryModalTitle">Add Category</h3>
+        <button class="btn-close" onclick="closeModal('categoryModal')">&times;</button>
+      </div>
+      <form id="categoryForm" onsubmit="saveCategory(event)">
+        <input type="hidden" id="catFormId">
+        <div class="form-group">
+          <label for="catFormName">Category Name *</label>
+          <input type="text" id="catFormName" required placeholder="e.g., Pens, Notebooks, Markers">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('categoryModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Supplier Modal -->
+  <div id="supplierModal" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="supplierModalTitle">Add Supplier</h3>
+        <button class="btn-close" onclick="closeModal('supplierModal')">&times;</button>
+      </div>
+      <form id="supplierForm" onsubmit="saveSupplier(event)">
+        <input type="hidden" id="suppFormId">
+        <div class="form-group">
+          <label for="suppFormName">Supplier / Vendor Name *</label>
+          <input type="text" id="suppFormName" required placeholder="e.g., Camlin Stationery Suppliers">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="suppFormContact">Contact Person</label>
+            <input type="text" id="suppFormContact" placeholder="e.g., Ramesh Kumar">
+          </div>
+          <div class="form-group">
+            <label for="suppFormPhone">Phone Number *</label>
+            <input type="text" id="suppFormPhone" required placeholder="e.g., +91 98765 43210">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="suppFormEmail">Email Address</label>
+          <input type="email" id="suppFormEmail" placeholder="e.g., orders@camlin.in">
+        </div>
+        <div class="form-group">
+          <label for="suppFormAddress">Warehouse Address</label>
+          <textarea id="suppFormAddress" rows="2" placeholder="e.g., Plot 12, Industrial Estate"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('supplierModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Supplier</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Stock Adjustment Modal -->
+  <div id="stockModal" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Record Stock Movement</h3>
+        <button class="btn-close" onclick="closeModal('stockModal')">&times;</button>
+      </div>
+      <form id="stockForm" onsubmit="saveStockAdjustment(event)">
+        <div class="form-group">
+          <label for="stockProductSelect">Select Product *</label>
+          <select id="stockProductSelect" required></select>
+        </div>
+        <div class="form-group">
+          <label for="stockMovementType">Movement Type *</label>
+          <select id="stockMovementType" required>
+            <option value="INWARD">INWARD (Restock Delivery from Supplier)</option>
+            <option value="OUTWARD">OUTWARD (Internal Dispatch / Bulk Removal)</option>
+            <option value="DAMAGED">DAMAGED (Damaged / Broken / Dried-up Write-off)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="stockQuantity">Quantity *</label>
+          <input type="number" id="stockQuantity" min="1" required placeholder="e.g., 50">
+        </div>
+        <div class="form-group">
+          <label for="stockRemarks">Remarks / Notes *</label>
+          <input type="text" id="stockRemarks" required placeholder="e.g., Batch 401 received from Camlin">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('stockModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Stock Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Script File -->
+  <script src="js/script.js"></script>
+</body>
+</html>
