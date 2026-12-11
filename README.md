@@ -1,4 +1,4 @@
-# Smart Inventory Management and Intelligent Replenishment System for Stationery Stores
+# Smart Supermarket Inventory Management and Intelligent Replenishment System
 
 [![Next.js](https://img.shields.io/badge/Next.js-14.2_App_Router-black.svg?style=flat&logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-18-blue.svg?style=flat&logo=react)](https://react.dev/)
@@ -307,7 +307,7 @@ The application runs locally **out of the box** using SQLite with zero external 
    *Default `.env` configuration for local development:*
    ```env
    DATABASE_URL="file:./dev.db"
-   NEXT_PUBLIC_APP_NAME="Smart Stationery Inventory & Replenishment"
+   NEXT_PUBLIC_APP_NAME="Smart Supermarket Inventory & Replenishment"
    NEXT_PUBLIC_STORE_NAME="Premier Stationery & Book Depot"
    PORT=3000
    ```
@@ -401,7 +401,7 @@ npm run build
    * Connect your GitHub repository to Vercel.
    * Add the Environment Variable in Vercel Project Settings:
      * `DATABASE_URL`: `mysql://<user>:<password>@<host>:<port>/<dbname>`
-     * `NEXT_PUBLIC_APP_NAME`: `Smart Stationery Inventory`
+     * `NEXT_PUBLIC_APP_NAME`: `Smart Supermarket Inventory`
      * `NEXT_PUBLIC_STORE_NAME`: `Premier Stationery & Book Depot`
    * Set Build Command to: `prisma generate && next build`
    * Run initial migration: `npx prisma db push && npm run seed`

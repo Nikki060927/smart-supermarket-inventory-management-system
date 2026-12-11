@@ -1,6 +1,6 @@
-# PHASE 1 — DEFINE: PROJECT REQUIREMENTS & SCOPE SPECIFICATION
+# PHASE 1 â€” DEFINE: PROJECT REQUIREMENTS & SCOPE SPECIFICATION
 
-**Project Title:** Smart Stationery Inventory Management System  
+**Project Title:** Smart Supermarket Inventory Management System  
 **Document Version:** 2.0 (Academic SOP Compliant)  
 **Lead Architect:** Nikhila V (Reg No: 44731059)  
 **Backend & Database Specialist:** Zaid Basha (Reg No: 44731049)  
@@ -22,8 +22,8 @@
 - Client-side 1-click CSV spreadsheet report generation.
 
 ### Out-of-Scope:
-- External payment gateway processing (Razorpay, Stripe) — cash/counter billing is modeled.
-- E-commerce consumer checkout web portal — system is designed for retail storekeeper/cashier back-office use.
+- External payment gateway processing (Razorpay, Stripe) â€” cash/counter billing is modeled.
+- E-commerce consumer checkout web portal â€” system is designed for retail storekeeper/cashier back-office use.
 - Multi-warehouse interstate logistics tracking.
 
 ---
@@ -84,9 +84,9 @@
 ### User Story 3: Atomic POS Customer Billing
 - **As a** store cashier, **I want** to record sales transactions with automatic stock decrement, **so that** inventory stays synchronized in real-time.
 - **Scenario 1 (Successful Sale):**
-  - **Given:** "Blue Ball Pen" has 150 units in stock at ₹10.00 each.
+  - **Given:** "Blue Ball Pen" has 150 units in stock at â‚¹10.00 each.
   - **When:** The cashier enters Quantity Sold = 5 and clicks "Complete Sale".
-  - **Then:** The total price ₹50.00 is calculated, product stock drops to 145, an `OUTWARD` audit transaction is logged, and the sale is recorded.
+  - **Then:** The total price â‚¹50.00 is calculated, product stock drops to 145, an `OUTWARD` audit transaction is logged, and the sale is recorded.
 - **Scenario 2 (Overselling Prevention):**
   - **Given:** "Desktop Stapler" has 6 units in stock.
   - **When:** The cashier attempts to sell 10 units.
@@ -109,9 +109,9 @@
 ### User Story 6: Category Financial Valuation & CSV Export
 - **As a** store owner, **I want** to view total asset valuation by category and export reports to CSV, **so that** I have physical spreadsheets for supplier audits.
 - **Scenario 1 (Valuation Calculation):**
-  - **Given:** Pens category has 150 units @ ₹10 (₹1500) and 80 units @ ₹15 (₹1200).
+  - **Given:** Pens category has 150 units @ â‚¹10 (â‚¹1500) and 80 units @ â‚¹15 (â‚¹1200).
   - **When:** Valuation report is generated.
-  - **Then:** Category valuation displays ₹2,700.00.
+  - **Then:** Category valuation displays â‚¹2,700.00.
 - **Scenario 2 (CSV Download):**
   - **Given:** Valuation report is visible on screen.
   - **When:** User clicks "Export Valuation CSV".

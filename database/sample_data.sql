@@ -1,5 +1,5 @@
 -- =============================================================
--- SMART STATIONERY INVENTORY MANAGEMENT SYSTEM
+-- SMART SUPERMARKET INVENTORY MANAGEMENT SYSTEM
 -- Sample Seed Data (5+ Realistic Records Per Table)
 -- Database: MySQL 8.0 / InnoDB
 -- =============================================================

@@ -1,6 +1,6 @@
-# PHASE 2 — DESIGN: ARCHITECTURE, DFD, ER DIAGRAM & REST API CONTRACTS
+# PHASE 2 â€” DESIGN: ARCHITECTURE, DFD, ER DIAGRAM & REST API CONTRACTS
 
-**Project Title:** Smart Stationery Inventory Management System  
+**Project Title:** Smart Supermarket Inventory Management System  
 **Document Version:** 2.0 (Academic SOP Compliant)  
 **Lead Architect:** Nikhila V (Reg No: 44731059)  
 **Backend & Database Specialist:** Zaid Basha (Reg No: 44731049)  
@@ -26,18 +26,18 @@
 |                 Virtual Threads Dispatcher | Port: 8080                       |
 |                                                                               |
 |   [SimpleHttpServer]                                                          |
-|         │                                                                     |
-|         ├──> [Services: Business Rules & ACID Transaction Boundaries]        |
-|         │         ├── ProductService                                          |
-|         │         ├── StockService                                            |
-|         │         ├── SaleService                                             |
-|         │         └── ReportService                                           |
-|         │                                                                     |
-|         └──> [DAOs: Plain JDBC Data Access Objects]                           |
-|                   ├── ProductDAO                                              |
-|                   ├── StockTransactionDAO                                     |
-|                   ├── SaleDAO                                                 |
-|                   └── CategoryDAO / SupplierDAO                               |
+|         â”‚                                                                     |
+|         â”œâ”€â”€> [Services: Business Rules & ACID Transaction Boundaries]        |
+|         â”‚         â”œâ”€â”€ ProductService                                          |
+|         â”‚         â”œâ”€â”€ StockService                                            |
+|         â”‚         â”œâ”€â”€ SaleService                                             |
+|         â”‚         â””â”€â”€ ReportService                                           |
+|         â”‚                                                                     |
+|         â””â”€â”€> [DAOs: Plain JDBC Data Access Objects]                           |
+|                   â”œâ”€â”€ ProductDAO                                              |
+|                   â”œâ”€â”€ StockTransactionDAO                                     |
+|                   â”œâ”€â”€ SaleDAO                                                 |
+|                   â””â”€â”€ CategoryDAO / SupplierDAO                               |
 +---------------------------------------+---------------------------------------+
                                         |
                           Plain JDBC Protocol (PreparedStatements)
@@ -72,7 +72,7 @@
              +--------------------------------------+--------+
              |                                               |
              |                     0.0                       |
-             |       SMART STATIONERY INVENTORY              |
+             |       SMART SUPERMARKET INVENTORY              |
              |              MANAGEMENT SYSTEM                |
              |                                               |
              +--------+-----------------------------^--------+
@@ -90,25 +90,25 @@
 ### Level 1 Process Decomposition
 ```
 [User Input]
-     │
-     ├──> (1.0 Manage Products) ─────────> [D1: products]
-     │           │
-     │           └──> Validate SKU & Positive Unit Price
-     │
-     ├──> (2.0 Stock Operations) ────────> [D2: stock_transactions] (Audit)
-     │           │                               │
-     │           └──> Update Quantity ───────────┴──> [D1: products]
-     │
-     ├──> (3.0 POS Sale Checkout) ───────> [D3: sales]
-     │           │
-     │           ├──> Atomic Verify & Decrement ───> [D1: products]
-     │           └──> Generate Audit Ledger ───────> [D2: stock_transactions]
-     │
-     └──> (4.0 Analytics & Reports) <───── [D1, D2, D3]
-                 │
-                 ├──> Check (Qty <= ReorderPoint) ──> Low-Stock Alert
-                 ├──> Compute (ReorderPoint*2 - Qty) -> Suggested Reorder
-                 └──> Compute Sum(Qty * UnitPrice)  ──> Category Valuation
+     â”‚
+     â”œâ”€â”€> (1.0 Manage Products) â”€â”€â”€â”€â”€â”€â”€â”€â”€> [D1: products]
+     â”‚           â”‚
+     â”‚           â””â”€â”€> Validate SKU & Positive Unit Price
+     â”‚
+     â”œâ”€â”€> (2.0 Stock Operations) â”€â”€â”€â”€â”€â”€â”€â”€> [D2: stock_transactions] (Audit)
+     â”‚           â”‚                               â”‚
+     â”‚           â””â”€â”€> Update Quantity â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”´â”€â”€> [D1: products]
+     â”‚
+     â”œâ”€â”€> (3.0 POS Sale Checkout) â”€â”€â”€â”€â”€â”€â”€> [D3: sales]
+     â”‚           â”‚
+     â”‚           â”œâ”€â”€> Atomic Verify & Decrement â”€â”€â”€> [D1: products]
+     â”‚           â””â”€â”€> Generate Audit Ledger â”€â”€â”€â”€â”€â”€â”€> [D2: stock_transactions]
+     â”‚
+     â””â”€â”€> (4.0 Analytics & Reports) <â”€â”€â”€â”€â”€ [D1, D2, D3]
+                 â”‚
+                 â”œâ”€â”€> Check (Qty <= ReorderPoint) â”€â”€> Low-Stock Alert
+                 â”œâ”€â”€> Compute (ReorderPoint*2 - Qty) -> Suggested Reorder
+                 â””â”€â”€> Compute Sum(Qty * UnitPrice)  â”€â”€> Category Valuation
 ```
 
 ---

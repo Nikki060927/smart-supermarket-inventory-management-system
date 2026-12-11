@@ -1,11 +1,11 @@
-# SMART STATIONERY INVENTORY MANAGEMENT & REPLENISHMENT SYSTEM
+# SMART SUPERMARKET INVENTORY MANAGEMENT & REPLENISHMENT SYSTEM
 ## Comprehensive System Runbook & Architectural Reference Manual
 
 ---
 
 ### Executive Summary
 
-The **Smart Stationery Inventory Management & Intelligent Replenishment System** is an enterprise-grade full-stack solution engineered to eliminate inventory stockouts, minimize deadstock, automate reordering, and provide data-driven predictive replenishment for commercial and academic stationery retailers.
+The **Smart Supermarket Inventory Management & Intelligent Replenishment System** is an enterprise-grade full-stack solution engineered to eliminate inventory stockouts, minimize deadstock, automate reordering, and provide data-driven predictive replenishment for commercial and academic supermarket retailers.
 
 This document serves as the **Standard Operational Runbook and Engineering Reference**, providing comprehensive technical specifications for:
 1. **Frontend Architecture & Component System**
@@ -360,9 +360,9 @@ Implemented in [`src/lib/engine/reorderOptimization.ts`](file:///d:/inventory%20
 
 ### 6.2 Commercial Pack Rounding & Physical Capacity Constraints
 In commercial stationery distribution, wholesale vendors do not deliver individual odd units (e.g., pens are packed in boxes of 10 or 20; erasers in packs of 20; reams in cartons of 5). The engine automatically rounds $Q_{\text{raw}}$:
-- **Low-Cost Items ($\le ₹15$):** Rounded up to nearest multiple of 10 units:
+- **Low-Cost Items ($\le â‚¹15$):** Rounded up to nearest multiple of 10 units:
   $$Q^* = \lceil Q_{\text{raw}} / 10 \rceil \times 10$$
-- **Mid-Tier Items ($₹16 - ₹70$):** Rounded up to nearest multiple of 5 units:
+- **Mid-Tier Items ($â‚¹16 - â‚¹70$):** Rounded up to nearest multiple of 5 units:
   $$Q^* = \lceil Q_{\text{raw}} / 5 \rceil \times 5$$
 - **Storage Capacity Ceiling:** Guarantees warehouse storage constraints are never breached:
   $$Q_{\text{final}} = \min(Q^*, \max(0, \text{MaxStock} - \text{CurrentStock}))$$
@@ -460,17 +460,17 @@ npx tsx prisma/seed.ts
 ```
 *Expected terminal output:*
 ```
-🌱 Starting database seeding for Smart Stationery Store...
-🧹 Cleaned old records.
-👤 Seeded users: admin (admin123), staff (staff123), user1 (user123), and cashier (cashier123)
-📁 Seeded 6 categories.
-🏭 Seeded 6 suppliers.
-📦 Seeded 24 stationery products.
-📅 Seeded 5 academic and seasonal calendar events.
-📊 Generating 90-day realistic historical sales dataset...
-✅ Created ~574 historical sales transactions with realistic patterns.
-💡 Seeded initial intelligent reorder recommendations with explainability.
-🌟 Seeding completed successfully!
+ðŸŒ± Starting database seeding for Smart Supermarket Store...
+ðŸ§¹ Cleaned old records.
+ðŸ‘¤ Seeded users: admin (admin123), staff (staff123), user1 (user123), and cashier (cashier123)
+ðŸ“ Seeded 6 categories.
+ðŸ­ Seeded 6 suppliers.
+ðŸ“¦ Seeded 24 stationery products.
+ðŸ“… Seeded 5 academic and seasonal calendar events.
+ðŸ“Š Generating 90-day realistic historical sales dataset...
+âœ… Created ~574 historical sales transactions with realistic patterns.
+ðŸ’¡ Seeded initial intelligent reorder recommendations with explainability.
+ðŸŒŸ Seeding completed successfully!
 ```
 
 #### Step 4: Launch Application Server on Localhost (:3000)

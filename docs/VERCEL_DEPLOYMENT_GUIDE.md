@@ -1,10 +1,10 @@
-# Hosting Smart Stationery Inventory on Vercel
+# Hosting Smart Supermarket Inventory on Vercel
 
-This guide provides step-by-step instructions for hosting the **Smart Stationery Inventory Management System** frontend on **Vercel** with continuous deployment from **GitHub**.
+This guide provides step-by-step instructions for hosting the **Smart Supermarket Inventory Management System** frontend on **Vercel** with continuous deployment from **GitHub**.
 
 ---
 
-## 🏗️ Architecture Overview
+## ðŸ—ï¸ Architecture Overview
 
 | Component | Technology | Hosting Platform |
 | :--- | :--- | :--- |
@@ -65,6 +65,6 @@ Copy the generated `https://xxxx.free.pinggy.net` URL.
 
 ### In-App API Switcher:
 1. Open your live Vercel URL.
-2. Click the **🔌 API Server** button (visible on the Login screen and top Navbar).
+2. Click the **ðŸ”Œ API Server** button (visible on the Login screen and top Navbar).
 3. Paste your tunnel URL and click **Test Connection** $\rightarrow$ **Save & Connect**.
 4. The system will connect and load live data from your MySQL database!

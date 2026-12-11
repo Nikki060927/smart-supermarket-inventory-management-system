@@ -1,6 +1,6 @@
 # 3-TIER SYSTEM ARCHITECTURE & MULTI-PORT DATA FLOW SPECIFICATION
 
-**Project:** Smart Stationery Inventory Management System  
+**Project:** Smart Supermarket Inventory Management System  
 **Lead Architect:** Nikhila V (Reg No: 44731059)  
 **Backend & Database Specialist:** Zaid Basha (Reg No: 44731049)  
 

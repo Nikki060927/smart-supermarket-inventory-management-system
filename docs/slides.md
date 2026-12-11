@@ -1,10 +1,10 @@
-# Presentation Slides: Smart Stationery Inventory Management System
+# Presentation Slides: Smart Supermarket Inventory Management System
 *A Concise, High-Impact Walkthrough for Academic Project Evaluation & Viva Defense*
 
 ---
 
 ## Slide 1: Title Slide
-### **SMART STATIONERY INVENTORY MANAGEMENT SYSTEM**
+### **SMART SUPERMARKET INVENTORY MANAGEMENT SYSTEM**
 *An Academic Capstone Project Built with Core Java 21 LTS, Plain JDBC, MySQL, and React 18*
 
 - **Author / Candidate:** Student Capstone Project
@@ -17,7 +17,7 @@
   - Real-time KPI analytics & Client-side CSV export
 
 > **Speaker Note (Viva Presentation):**  
-> *"Good morning, respected examiners. Today I am presenting the Smart Stationery Inventory Management System. This project addresses the operational and inventory tracking challenges of stationery stores with a clean 3-tier architecture built with Core Java 21, plain JDBC, and React 18, demonstrating mastery of fundamental software engineering principles."*
+> *"Good morning, respected examiners. Today I am presenting the Smart Supermarket Inventory Management System. This project addresses the operational and inventory tracking challenges of stationery stores with a clean 3-tier architecture built with Core Java 21, plain JDBC, and React 18, demonstrating mastery of fundamental software engineering principles."*
 
 ---
 
@@ -241,7 +241,7 @@ try {
    - Point out items currently in the low-stock alert table.
 2. **Step 2: Add Product with Duplicate SKU Test (`/products`)**
    - Attempt to save with existing SKU `PEN001` $\rightarrow$ verify error modal.
-   - Add a valid product (e.g. *Gel Pen Black*, Price: ₹15, Qty: 50, Reorder: 10).
+   - Add a valid product (e.g. *Gel Pen Black*, Price: â‚¹15, Qty: 50, Reorder: 10).
 3. **Step 3: Inward Stock Adjustment (`/stock`)**
    - Restock *Permanent Marker* (+50 units).
    - Return to Dashboard $\rightarrow$ observe the badge transition from `LOW STOCK` to `IN STOCK`!

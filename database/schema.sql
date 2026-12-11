@@ -1,5 +1,5 @@
 -- ============================================================
--- SMART STATIONERY INVENTORY MANAGEMENT SYSTEM
+-- SMART SUPERMARKET INVENTORY MANAGEMENT SYSTEM
 -- Database Schema & Initial Seed Data
 -- Database Engine: MySQL 8.0 (InnoDB)
 -- ============================================================

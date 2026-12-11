@@ -1,31 +1,31 @@
-# Smart Stationery Inventory Management System
+# Smart Supermarket Inventory Management System
 ## Standalone Executable Distribution Package (Production Release)
 
-This standalone distribution package contains the complete, production-ready **Smart Stationery Inventory Management System** (Core Java 21 LTS + JDBC + MySQL 8.0 + React 18 SPA).
+This standalone distribution package contains the complete, production-ready **Smart Supermarket Inventory Management System** (Core Java 21 LTS + JDBC + MySQL 8.0 + React 18 SPA).
 
 ---
 
-## 📦 Package Contents
+## ðŸ“¦ Package Contents
 
 ```text
 release/
-├── smart-stationery-system.jar       # Self-contained runnable Java application
-├── start.bat                         # 1-Click Windows launcher (auto-detects Java & opens browser)
-├── start.sh                          # 1-Click Linux / macOS launcher
-├── stop.bat                          # Graceful stop script (port 8080)
-├── db.properties                     # Database connection settings (URL, user, password)
-├── lib/
-│   └── mysql-connector-j.jar         # Official MySQL 8.0 Type 4 JDBC Driver
-├── frontend/dist/                    # Pre-compiled high-performance React UI
-├── database/
-│   ├── schema.sql                    # Full MySQL database DDL, constraints & seed data
-│   └── setup_database.bat            # Optional 1-click database initialization script
-└── README.md                         # This documentation guide
+â”œâ”€â”€ smart-stationery-system.jar       # Self-contained runnable Java application
+â”œâ”€â”€ start.bat                         # 1-Click Windows launcher (auto-detects Java & opens browser)
+â”œâ”€â”€ start.sh                          # 1-Click Linux / macOS launcher
+â”œâ”€â”€ stop.bat                          # Graceful stop script (port 8080)
+â”œâ”€â”€ db.properties                     # Database connection settings (URL, user, password)
+â”œâ”€â”€ lib/
+â”‚   â””â”€â”€ mysql-connector-j.jar         # Official MySQL 8.0 Type 4 JDBC Driver
+â”œâ”€â”€ frontend/dist/                    # Pre-compiled high-performance React UI
+â”œâ”€â”€ database/
+â”‚   â”œâ”€â”€ schema.sql                    # Full MySQL database DDL, constraints & seed data
+â”‚   â””â”€â”€ setup_database.bat            # Optional 1-click database initialization script
+â””â”€â”€ README.md                         # This documentation guide
 ```
 
 ---
 
-## ⚙️ System Requirements
+## âš™ï¸ System Requirements
 
 1. **Java Runtime (JRE / JDK):**
    - **Java 21 LTS** or higher (Java 21, 22, 23, 24, 25, 26+)
@@ -38,7 +38,7 @@ release/
 
 ---
 
-## 🚀 Quick Start (Windows)
+## ðŸš€ Quick Start (Windows)
 
 ### Step 1: Configure Database (Optional)
 If your MySQL password is not `root`, edit `db.properties` in the root folder:
@@ -60,7 +60,7 @@ That's it!
 
 ---
 
-## 🐧 Quick Start (Linux / macOS)
+## ðŸ§ Quick Start (Linux / macOS)
 
 1. Open your terminal in this directory.
 2. Grant execution permission:
@@ -75,7 +75,7 @@ That's it!
 
 ---
 
-## 🔑 Default Login Credentials
+## ðŸ”‘ Default Login Credentials
 
 | Role | Username | Password | Access Scope |
 | :--- | :--- | :--- | :--- |
@@ -85,7 +85,7 @@ That's it!
 
 ---
 
-## 🛠️ Advanced Options
+## ðŸ› ï¸ Advanced Options
 
 ### Running on a Custom Port
 You can specify a custom port by passing it to the script or command line:
@@ -106,7 +106,7 @@ The application supports standard environment variables for containerized / 12-f
 
 ---
 
-## 🌟 Key Application Features
+## ðŸŒŸ Key Application Features
 
 1. **Edge-to-Edge Responsive UI:** Full-screen dashboard and POS interface with clear, enlarged typography and comfortable button heights.
 2. **Multiple Item POS Billing:** Select products, dynamic cart register, real-time stock ceiling guard, and live subtotal calculations.

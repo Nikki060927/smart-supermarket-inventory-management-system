@@ -1,8 +1,8 @@
 {
-  "name": "smart-stationery-inventory-replenishment",
+  "name": "smart-supermarket-inventory-replenishment",
   "version": "1.0.0",
   "private": true,
-  "description": "Smart Inventory Management and Intelligent Replenishment System for Stationery Stores",
+  "description": "Smart Supermarket Inventory Management and Intelligent Replenishment System",
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",

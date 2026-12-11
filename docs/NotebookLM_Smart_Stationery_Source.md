@@ -1,11 +1,11 @@
 # SOURCE DOCUMENT FOR NOTEBOOKLM
-# Project: Smart Stationery Inventory Management System
+# Project: Smart Supermarket Inventory Management System
 # Academic Capstone Project (Core Java 21 LTS, Plain JDBC, MySQL, React 18)
 
 ---
 
 ## 1. Executive Summary & Overview
-The **Smart Stationery Inventory Management System** is a production-grade, framework-independent academic software application developed for stationery retail businesses (handling pens, notebooks, markers, adhesives, and office supplies).
+The **Smart Supermarket Inventory Management System** is a production-grade, framework-independent academic software application developed for stationery retail businesses (handling pens, notebooks, markers, adhesives, and office supplies).
 
 The core objective is to solve operational problems common to small and medium retail stationery stores:
 1. High inventory shrinkage and unrecorded damaged goods.
@@ -108,7 +108,7 @@ $$\text{Status} = \begin{cases}
 ### 2. Suggested Reorder Quantity Formula:
 $$\text{Suggested Reorder Quantity} = \max\Big(0,\; (\text{Reorder Point} \times 2) - \text{Current Quantity}\Big)$$
 *Automatically calculates the exact number of units to order from the supplier to restore twice the safety buffer.*
-*Example: If Reorder Point = 10 and Current Quantity = 6, Suggested Order = (10 × 2) - 6 = 14 units.*
+*Example: If Reorder Point = 10 and Current Quantity = 6, Suggested Order = (10 Ã— 2) - 6 = 14 units.*
 
 ### 3. Real-Time Inventory Valuation:
 $$\text{Total Valuation} = \sum_{i=1}^{n} (\text{Quantity}_i \times \text{Unit Price}_i)$$
@@ -163,7 +163,7 @@ If any step fails, `connection.rollback()` reverses all modifications cleanly.
 *Answer:* We enforce non-negative stock at two levels: (1) In Java business logic, `SaleService` queries the current quantity and aborts if `requested > available`. (2) In MySQL, the column is defined with `CHECK (quantity >= 0)`, providing an engine-level integrity guarantee.
 
 **Q4: What formula does your system use for suggested reorder quantity?**  
-*Answer:* We use the standard retail equation: $(\text{Reorder Point} \times 2) - \text{Current Quantity}$. If an item with a threshold of 10 drops to 6, the system suggests ordering $(10 \times 2) - 6 = 14$ units to safely re-establish a 2× buffer.
+*Answer:* We use the standard retail equation: $(\text{Reorder Point} \times 2) - \text{Current Quantity}$. If an item with a threshold of 10 drops to 6, the system suggests ordering $(10 \times 2) - 6 = 14$ units to safely re-establish a 2Ã— buffer.
 
 **Q5: How does the application support concurrent cashiers?**  
 *Answer:* The backend leverages Java 21 Virtual Threads to spin up lightweight threads per HTTP request, while MySQL InnoDB uses row-level locking on the `products` table during atomic updates.
