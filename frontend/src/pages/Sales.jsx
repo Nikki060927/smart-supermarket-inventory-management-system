@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../services/api';
 import ExportCsvButton from '../components/ExportCsvButton';
+import { inventoryEventBus } from '../services/eventBus';
 
 export default function Sales({ showToast }) {
   const [products, setProducts] = useState([]);
@@ -175,6 +176,7 @@ export default function Sales({ showToast }) {
       // Clear current cart and reload inventory counts
       setCart([]);
       loadData();
+      inventoryEventBus.emit('sale:recorded', { items: itemsPayload });
     } catch (err) {
       setError(err.message);
       showToast(err.message, 'error');

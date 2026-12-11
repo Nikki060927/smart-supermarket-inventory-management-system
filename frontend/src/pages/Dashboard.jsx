@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../services/api';
 import StatusBadge from '../components/StatusBadge';
+import { inventoryEventBus } from '../services/eventBus';
 
 export default function Dashboard({ onNavigate, showToast }) {
   const [summary, setSummary] = useState({
@@ -11,17 +12,22 @@ export default function Dashboard({ onNavigate, showToast }) {
     inventoryValue: 0,
   });
   const [lowStockItems, setLowStockItems] = useState([]);
+  const [activeEvent, setActiveEvent] = useState(null);
   const [loading, setLoading] = useState(true);
 
   const loadDashboard = async () => {
     try {
       setLoading(true);
-      const [sumData, lowData] = await Promise.all([
+      const [sumData, lowData, eventsData] = await Promise.all([
         api.getDashboardSummary(),
         api.getLowStockReport(),
+        api.getAcademicEvents(),
       ]);
       setSummary(sumData || {});
       setLowStockItems(lowData || []);
+      if (eventsData && eventsData.length > 0) {
+        setActiveEvent(eventsData[0]);
+      }
     } catch (err) {
       showToast(err.message, 'error');
     } finally {
@@ -31,6 +37,10 @@ export default function Dashboard({ onNavigate, showToast }) {
 
   useEffect(() => {
     loadDashboard();
+    const unsub = inventoryEventBus.subscribe(() => {
+      loadDashboard();
+    });
+    return unsub;
   }, []);
 
   return (
@@ -85,6 +95,77 @@ export default function Dashboard({ onNavigate, showToast }) {
             <span className="stat-label">Inventory Value</span>
             <span className="stat-value">₹{Number(summary.inventoryValue || 0).toLocaleString()}</span>
           </div>
+        </div>
+      </div>
+
+      {/* Event-Aware Decision Support Banner */}
+      <div
+        className="card"
+        style={{
+          marginBottom: '20px',
+          background: 'linear-gradient(135deg, #1e1b4b, #312e81)',
+          color: '#ffffff',
+          padding: '18px 22px',
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '16px',
+        }}
+      >
+        <div style={{ maxWidth: '600px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+            <span
+              style={{
+                background: '#f59e0b',
+                color: '#78350f',
+                fontWeight: 800,
+                fontSize: '11px',
+                padding: '2px 8px',
+                borderRadius: '4px',
+              }}
+            >
+              EVENT-AWARE INTELLIGENCE
+            </span>
+            {activeEvent && (
+              <span style={{ fontSize: '13px', color: '#cbd5e1' }}>
+                Active: <strong>{activeEvent.eventName}</strong> ({activeEvent.demandMultiplier}x surge)
+              </span>
+            )}
+          </div>
+          <h3 style={{ fontSize: '17px', fontWeight: 700, margin: '2px 0 4px 0', color: '#ffffff' }}>
+            Intelligent Demand Forecasting & Replenishment Support
+          </h3>
+          <p style={{ fontSize: '13px', color: '#cbd5e1', margin: 0 }}>
+            Automated stock-out prediction, XAI replenishment recommendations, and What-If scenario simulations.
+          </p>
+        </div>
+
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            className="btn btn-sm"
+            style={{ background: '#ffffff', color: '#312e81', fontWeight: 700, border: 'none' }}
+            onClick={() => onNavigate('forecasting')}
+          >
+            🔮 Forecasts & Risk
+          </button>
+          <button
+            type="button"
+            className="btn btn-sm"
+            style={{ background: '#10b981', color: '#ffffff', fontWeight: 700, border: 'none' }}
+            onClick={() => onNavigate('replenishment')}
+          >
+            ⚡ Intelligent Reorder
+          </button>
+          <button
+            type="button"
+            className="btn btn-sm"
+            style={{ background: 'rgba(255,255,255,0.15)', color: '#ffffff', fontWeight: 600, border: '1px solid rgba(255,255,255,0.3)' }}
+            onClick={() => onNavigate('whatif')}
+          >
+            🎛️ What-If Simulation
+          </button>
         </div>
       </div>
 

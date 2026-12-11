@@ -31,6 +31,8 @@ public class SimpleHttpServer {
     private final StockService stockService = new StockService();
     private final SaleService saleService = new SaleService();
     private final ReportService reportService = new ReportService();
+    private final EventAwareService eventAwareService = new EventAwareService();
+    private final dao.AcademicEventDAO academicEventDAO = new dao.AcademicEventDAO();
 
     public SimpleHttpServer(int port) {
         this.port = port;
@@ -87,6 +89,18 @@ public class SimpleHttpServer {
                     handleSales(exchange, method, path);
                 } else if (path.startsWith("/api/reports")) {
                     handleReports(exchange, method, path);
+                } else if (path.startsWith("/api/events")) {
+                    handleEvents(exchange, method, path);
+                } else if (path.startsWith("/api/forecast")) {
+                    handleForecast(exchange, method, path, queryParams);
+                } else if (path.startsWith("/api/reorder")) {
+                    handleReorder(exchange, method, path);
+                } else if (path.startsWith("/api/simulate")) {
+                    handleSimulate(exchange, method, path);
+                } else if (path.startsWith("/api/evaluation")) {
+                    handleEvaluation(exchange, method, path);
+                } else if (path.startsWith("/api/alerts")) {
+                    handleAlerts(exchange, method, path);
                 } else {
                     sendError(exchange, 404, "Endpoint not found: " + path);
                 }
@@ -321,12 +335,131 @@ public class SimpleHttpServer {
     }
 
     // -------------------------------------------------------------
+    // ACADEMIC EVENTS ENDPOINTS (Module 5 from Research Framework)
+    // -------------------------------------------------------------
+    private void handleEvents(HttpExchange ex, String method, String path) throws Exception {
+        String sub = path.replace("/api/events", "");
+        if (sub.isEmpty() || sub.equals("/")) {
+            if ("GET".equals(method)) {
+                sendJson(ex, 200, JsonUtil.toJson(academicEventDAO.getAll()));
+            } else if ("POST".equals(method)) {
+                String body = readBody(ex);
+                Map<String, String> m = JsonUtil.parse(body);
+                AcademicEvent event = new AcademicEvent();
+                event.setEventName(m.get("eventName"));
+                event.setEventType(m.get("eventType") != null ? m.get("eventType") : "EXAMINATION");
+                event.setStartDate(java.sql.Date.valueOf(m.get("startDate")));
+                event.setEndDate(java.sql.Date.valueOf(m.get("endDate")));
+                event.setDemandMultiplier(m.get("demandMultiplier") != null ? Double.parseDouble(m.get("demandMultiplier")) : 1.45);
+                event.setDescription(m.get("description"));
+
+                AcademicEvent created = academicEventDAO.insert(event);
+                sendJson(ex, 201, JsonUtil.toJson(created));
+            } else {
+                sendError(ex, 405, "Method Not Allowed");
+            }
+        } else {
+            int id = parsePathId(sub);
+            if ("DELETE".equals(method)) {
+                academicEventDAO.delete(id);
+                sendJson(ex, 200, "{\"success\":true,\"message\":\"Academic event deleted successfully\"}");
+            } else if ("GET".equals(method)) {
+                AcademicEvent event = academicEventDAO.getById(id);
+                if (event != null) {
+                    sendJson(ex, 200, JsonUtil.toJson(event));
+                } else {
+                    sendError(ex, 404, "Academic event not found with ID: " + id);
+                }
+            } else {
+                sendError(ex, 405, "Method Not Allowed");
+            }
+        }
+    }
+
+    // -------------------------------------------------------------
+    // DEMAND FORECASTING & RISK ENDPOINTS (Module 4 & 6)
+    // -------------------------------------------------------------
+    private void handleForecast(HttpExchange ex, String method, String path, Map<String, String> q) throws Exception {
+        if (!"GET".equals(method)) {
+            sendError(ex, 405, "Method Not Allowed");
+            return;
+        }
+        Integer catId = q.get("category") != null ? Integer.parseInt(q.get("category")) : null;
+        List<ForecastItem> list = eventAwareService.getDemandForecasts(catId);
+        sendJson(ex, 200, JsonUtil.toJson(list));
+    }
+
+    // -------------------------------------------------------------
+    // INTELLIGENT REPLENISHMENT & RESTOCK (Module 7 & 8)
+    // -------------------------------------------------------------
+    private void handleReorder(HttpExchange ex, String method, String path) throws Exception {
+        if ("GET".equals(method)) {
+            List<ReorderRecommendation> list = eventAwareService.getReplenishmentRecommendations();
+            sendJson(ex, 200, JsonUtil.toJson(list));
+        } else if ("POST".equals(method)) {
+            String body = readBody(ex);
+            Map<String, String> m = JsonUtil.parse(body);
+            int productId = parseInt(m.get("productId"), "Product ID");
+            int quantity = parseInt(m.get("quantity"), "Replenishment Quantity");
+            String remarks = m.get("remarks") != null ? m.get("remarks") : "Approved Intelligent Reorder";
+
+            boolean success = eventAwareService.approveRestock(productId, quantity, remarks);
+            sendJson(ex, 200, "{\"success\":" + success + ",\"message\":\"Replenishment order approved and inward stock recorded successfully.\"}");
+        } else {
+            sendError(ex, 405, "Method Not Allowed");
+        }
+    }
+
+    // -------------------------------------------------------------
+    // WHAT-IF SCENARIO SIMULATION (Module 9)
+    // -------------------------------------------------------------
+    private void handleSimulate(HttpExchange ex, String method, String path) throws Exception {
+        if (!"POST".equals(method)) {
+            sendError(ex, 405, "Method Not Allowed");
+            return;
+        }
+        String body = readBody(ex);
+        Map<String, String> m = JsonUtil.parse(body);
+        int productId = parseInt(m.get("productId"), "Product ID");
+        double demandMultiplier = m.get("demandMultiplier") != null ? Double.parseDouble(m.get("demandMultiplier")) : 1.5;
+        int leadTimeDelayDays = m.get("leadTimeDelayDays") != null ? Integer.parseInt(m.get("leadTimeDelayDays")) : 0;
+        int durationDays = m.get("durationDays") != null ? Integer.parseInt(m.get("durationDays")) : 14;
+
+        SimulationResult res = eventAwareService.simulateScenario(productId, demandMultiplier, leadTimeDelayDays, durationDays);
+        sendJson(ex, 200, JsonUtil.toJson(res));
+    }
+
+    // -------------------------------------------------------------
+    // FORECAST ACCURACY EVALUATION (Module 10)
+    // -------------------------------------------------------------
+    private void handleEvaluation(HttpExchange ex, String method, String path) throws Exception {
+        if (!"GET".equals(method)) {
+            sendError(ex, 405, "Method Not Allowed");
+            return;
+        }
+        EvaluationMetrics em = eventAwareService.getEvaluationMetrics();
+        sendJson(ex, 200, JsonUtil.toJson(em));
+    }
+
+    // -------------------------------------------------------------
+    // TRI-LEVEL SMART ALERTS (Module 3 & 6)
+    // -------------------------------------------------------------
+    private void handleAlerts(HttpExchange ex, String method, String path) throws Exception {
+        if (!"GET".equals(method)) {
+            sendError(ex, 405, "Method Not Allowed");
+            return;
+        }
+        Map<String, Object> alerts = eventAwareService.getAlertsSummary();
+        sendJson(ex, 200, JsonUtil.toJson(alerts));
+    }
+
+    // -------------------------------------------------------------
     // HTTP UTILITIES & CORS
     // -------------------------------------------------------------
     private void addCorsHeaders(HttpExchange ex) {
         ex.getResponseHeaders().set("Access-Control-Allow-Origin", "*");
         ex.getResponseHeaders().set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
-        ex.getResponseHeaders().set("Access-Control-Allow-Headers", "Content-Type, Authorization");
+        ex.getResponseHeaders().set("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With, Accept, Origin");
         ex.getResponseHeaders().set("Content-Type", "application/json; charset=UTF-8");
     }
 

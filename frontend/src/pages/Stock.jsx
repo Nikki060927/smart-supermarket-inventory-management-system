@@ -3,6 +3,7 @@ import { api } from '../services/api';
 import StockForm from '../components/StockForm';
 import StatusBadge from '../components/StatusBadge';
 import ExportCsvButton from '../components/ExportCsvButton';
+import { inventoryEventBus } from '../services/eventBus';
 
 export default function Stock({ showToast }) {
   const [products, setProducts] = useState([]);
@@ -27,6 +28,10 @@ export default function Stock({ showToast }) {
 
   useEffect(() => {
     loadData();
+    const unsub = inventoryEventBus.subscribe(() => {
+      loadData();
+    });
+    return unsub;
   }, []);
 
   const handleStockSubmit = async (type, productId, quantity, remarks) => {
@@ -43,6 +48,7 @@ export default function Stock({ showToast }) {
         showToast(`Damaged Stock logged! Deducted ${quantity} units.`, 'success');
       }
       loadData();
+      inventoryEventBus.emit('stock:updated', { productId, type, quantity });
     } catch (err) {
       showToast(err.message, 'error');
     }

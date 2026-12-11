@@ -93,6 +93,21 @@ CREATE TABLE sales (
         REFERENCES products(product_id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- ------------------------------------------------------------
+-- 6. ACADEMIC EVENTS TABLE
+-- Stores academic calendar events and demand surge multipliers
+-- ------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS academic_events (
+    event_id INT AUTO_INCREMENT PRIMARY KEY,
+    event_name VARCHAR(200) NOT NULL,
+    event_type VARCHAR(50) NOT NULL,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    demand_multiplier DECIMAL(4, 2) NOT NULL DEFAULT 1.00,
+    description VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 -- ============================================================
 -- INITIAL SEED DATA
 -- ============================================================
@@ -126,3 +141,11 @@ INSERT INTO stock_transactions (product_id, transaction_type, quantity, previous
 (3, 'INWARD', 8, 0, 8, 'Initial opening inventory setup'),
 (4, 'INWARD', 6, 0, 6, 'Initial opening inventory setup'),
 (5, 'INWARD', 40, 0, 40, 'Initial opening inventory setup');
+
+-- 5. Seed Academic Events Knowledge Base
+INSERT INTO academic_events (event_name, event_type, start_date, end_date, demand_multiplier, description) VALUES
+('Mid-Term School & University Examinations', 'EXAMINATION', '2026-10-10', '2026-10-28', 1.45, 'Surge in ballpoint pens, geometry instruments, and exam pads'),
+('State Board Secondary Examinations 2026', 'EXAMINATION', '2026-11-05', '2026-11-25', 1.60, 'Heavy surge in writing instruments, answer booklets, and stationery kits'),
+('Winter Semester College Reopening', 'REOPENING', '2026-12-01', '2026-12-14', 1.50, 'Demand surge in A4 notebooks, subject dividers, and binder files'),
+('Annual Science Fair & Exhibition Week', 'PROJECT_SEASON', '2026-12-15', '2026-12-24', 1.35, 'High demand for adhesives, permanent markers, chart paper, and craft tools');
+

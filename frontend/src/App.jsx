@@ -9,6 +9,11 @@ import Suppliers from './pages/Suppliers';
 import Stock from './pages/Stock';
 import Sales from './pages/Sales';
 import Reports from './pages/Reports';
+import AcademicEvents from './pages/AcademicEvents';
+import Forecasting from './pages/Forecasting';
+import Replenishment from './pages/Replenishment';
+import WhatIfSimulation from './pages/WhatIfSimulation';
+import Evaluation from './pages/Evaluation';
 import './App.css';
 
 export default function App() {
@@ -104,6 +109,16 @@ export default function App() {
         return <Sales showToast={showToast} />;
       case 'reports':
         return <Reports showToast={showToast} />;
+      case 'events':
+        return <AcademicEvents showToast={showToast} />;
+      case 'forecasting':
+        return <Forecasting showToast={showToast} onNavigate={setActivePage} />;
+      case 'replenishment':
+        return <Replenishment showToast={showToast} onNavigate={setActivePage} />;
+      case 'whatif':
+        return <WhatIfSimulation showToast={showToast} />;
+      case 'evaluation':
+        return <Evaluation showToast={showToast} />;
       default:
         return <Dashboard onNavigate={setActivePage} showToast={showToast} />;
     }
@@ -132,6 +147,7 @@ export default function App() {
       <div className="main-wrapper">
         <Navbar
           activePage={activePage}
+          setActivePage={setActivePage}
           userRole={userRole}
           setUserRole={handleSetUserRole}
           currentUser={currentUser}

@@ -138,6 +138,35 @@ export const api = {
   getLowStockReport: () => request('/reports/low-stock'),
   getValuationReport: () => request('/reports/valuation'),
   getStockMovementReport: () => request('/reports/stock-movement'),
+
+  // Academic Events Knowledge Base (Module 5)
+  getAcademicEvents: () => request('/events'),
+  createAcademicEvent: (eventData) => request('/events', { method: 'POST', body: JSON.stringify(eventData) }),
+  deleteAcademicEvent: (id) => request(`/events/${id}`, { method: 'DELETE' }),
+
+  // Demand Forecasting & Risk Analysis (Module 4 & 6)
+  getDemandForecasts: (categoryId = '') => {
+    const qs = categoryId ? `?category=${categoryId}` : '';
+    return request(`/forecast${qs}`);
+  },
+
+  // Intelligent Replenishment & 1-Click Restock (Module 7 & 8)
+  getReplenishmentRecommendations: () => request('/reorder'),
+  approveRestock: (productId, quantity, remarks = 'Approved Reorder') =>
+    request('/reorder', { method: 'POST', body: JSON.stringify({ productId, quantity, remarks }) }),
+
+  // What-If Scenario Analysis (Module 9)
+  runWhatIfSimulation: (productId, demandMultiplier = 1.5, leadTimeDelayDays = 0, durationDays = 14) =>
+    request('/simulate', {
+      method: 'POST',
+      body: JSON.stringify({ productId, demandMultiplier, leadTimeDelayDays, durationDays }),
+    }),
+
+  // Forecast Accuracy Evaluation (Module 10)
+  getEvaluationMetrics: () => request('/evaluation'),
+
+  // Tri-Level Alerts (Module 3 & 6)
+  getAlerts: () => request('/alerts'),
 };
 
 /**
